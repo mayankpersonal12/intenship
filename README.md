@@ -31,12 +31,15 @@ src/
 │   ├── atoms/            # Basic UI elements
 │   │   ├── Button.tsx    # Reusable button component
 │   │   ├── Input.tsx     # Input field component
-│   │   └── Label.tsx     # Label component
+│   │   ├── Label.tsx     # Label component
+│   │   ├── Badge.tsx     # Status indicator component
+│   │   └── Tooltip.tsx   # Hover tooltip component
 │   ├── molecules/        # Composite components
 │   │   ├── ChartToggle.tsx    # Chart type selector
 │   │   └── ThresholdFilter.tsx # Sales threshold input
 │   ├── organisms/        # Complex components
-│   │   └── SalesChart.tsx     # Main chart component
+│   │   ├── SalesChart.tsx     # Main chart component
+│   │   └── SalesSummary.tsx   # Summary statistics component
 │   └── templates/        # Page layouts
 │       └── DashboardLayout.tsx # Dashboard page template
 ├── hooks/                # Custom React hooks
@@ -53,9 +56,9 @@ src/
 
 This project follows Atomic Design principles, organizing components into hierarchical levels:
 
-- **Atoms**: Basic, reusable UI elements (Button, Input, Label)
+- **Atoms**: Basic, reusable UI elements (Button, Input, Label, Badge, Tooltip)
 - **Molecules**: Combinations of atoms (ChartToggle, ThresholdFilter)
-- **Organisms**: Complex components with business logic (SalesChart)
+- **Organisms**: Complex components with business logic (SalesChart, SalesSummary)
 - **Templates**: Page-level layouts (DashboardLayout)
 
 ### Data Management
@@ -74,7 +77,7 @@ This project follows Atomic Design principles, organizing components into hierar
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/mayankpersonal12/intenship.git
    cd sales-dashboard
    ```
 
@@ -126,12 +129,21 @@ interface SalesRecord {
   year: number;
   month: string;
   sales: number;
+  id?: string;
 }
 
 interface ChartData {
   name: string;
   value: number;
   year?: number;
+  isAboveThreshold?: boolean;
+}
+
+interface SalesSummary {
+  totalSales: number;
+  averageSales: number;
+  growthRate: number;
+  topMonth: string;
 }
 
 type ChartType = 'bar' | 'line' | 'area';
