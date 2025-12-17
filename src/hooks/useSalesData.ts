@@ -1,27 +1,24 @@
-import { useState, useEffect } from 'react';
-import { SalesRecord, ChartData, ChartType } from '@/types';
+'use client';
+
+import { useState, useMemo } from 'react';
+import { ChartType } from '@/types';
 import { generateMockSalesData, getChartData } from '@/lib/mockData';
 
 export const useSalesData = () => {
-  const [salesData, setSalesData] = useState<SalesRecord[]>([]);
-  const [chartData, setChartData] = useState<ChartData[]>([]);
   const [chartType, setChartType] = useState<ChartType>('bar');
   const [threshold, setThreshold] = useState<number>(0);
 
-  useEffect(() => {
-    // Simulate API call
-    const data = generateMockSalesData();
-    setSalesData(data);
-  }, []);
+  // Generate mock data once
+  const salesData = useMemo(() => generateMockSalesData(), []);
 
-  useEffect(() => {
-    if (salesData.length > 0) {
-      const data = getChartData(salesData, chartType);
-      setChartData(data);
-    }
-  }, [salesData, chartType]);
+  // Compute chart data based on salesData, chartType, and threshold
+  const chartData = useMemo(() => {
+    const data = getChartData(salesData, chartType);
+    return threshold > 0 ? data.filter(item => item.value >= threshold) : data;
+  }, [salesData, chartType, threshold]);
 
   return {
+    salesData,
     chartData,
     chartType,
     setChartType,

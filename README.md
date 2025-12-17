@@ -6,9 +6,11 @@ A Next.js 15 application built using Atomic Design principles to display sales d
 
 - **Multiple Chart Types**: Toggle between Bar, Line, and Area charts
 - **Data Filtering**: Apply minimum sales threshold to filter data points
+- **Sales Summary**: View key metrics including total sales, averages, and top performers
 - **Responsive Design**: Charts adapt to different screen sizes
 - **Mock Data**: Simulated sales data for demonstration purposes
 - **Atomic Design**: Modular component architecture
+- **Interactive Tooltips**: Hover over chart buttons for descriptions
 
 ## Tech Stack
 
@@ -95,10 +97,12 @@ This project follows Atomic Design principles, organizing components into hierar
 - **Button**: Styled button with primary/secondary variants
 - **Input**: Controlled input field with change handler
 - **Label**: Form label with consistent styling
+- **Badge**: Status indicator with different variants and sizes
+- **Tooltip**: Hover tooltip component for additional information
 
 ### Molecules
 
-- **ChartToggle**: Buttons to switch between chart types
+- **ChartToggle**: Buttons to switch between chart types with tooltips
 - **ThresholdFilter**: Input to set minimum sales threshold
 
 ### Organisms
@@ -107,6 +111,9 @@ This project follows Atomic Design principles, organizing components into hierar
   - Supports Bar, Line, and Area charts
   - Filters data based on threshold
   - Responsive design
+- **SalesSummary**: Summary statistics component with key metrics
+  - Total sales, average sales, filtered totals
+  - Uses Badge components for status indicators
 
 ### Templates
 

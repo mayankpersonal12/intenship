@@ -1,16 +1,3 @@
-year: number;
-  month: string;
-  sales: number;
-}
-
-export interface ChartData {
-  name: string;
-  value: number;
-  year?: number;
-}
-
-export type ChartType = 'bar' | 'line' | 'area';
-=======
 export interface SalesRecord {
   year: number;
   month: string;
