@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sales Dashboard
 
-## Getting Started
+A Next.js 15 application built using Atomic Design principles to display sales data visualizations for the years 2022-2024.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Multiple Chart Types**: Toggle between Bar, Line, and Area charts
+- **Data Filtering**: Apply minimum sales threshold to filter data points
+- **Responsive Design**: Charts adapt to different screen sizes
+- **Mock Data**: Simulated sales data for demonstration purposes
+- **Atomic Design**: Modular component architecture
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Charts**: Recharts
+- **Architecture**: Atomic Design
+
+## Project Structure
+
+```
+src/
+├── app/                  # Next.js App Router
+│   ├── dashboard/        # Dashboard route (/dashboard)
+│   └── layout.tsx        # Root layout
+├── components/           # Atomic Design components
+│   ├── atoms/            # Basic UI elements
+│   │   ├── Button.tsx    # Reusable button component
+│   │   ├── Input.tsx     # Input field component
+│   │   └── Label.tsx     # Label component
+│   ├── molecules/        # Composite components
+│   │   ├── ChartToggle.tsx    # Chart type selector
+│   │   └── ThresholdFilter.tsx # Sales threshold input
+│   ├── organisms/        # Complex components
+│   │   └── SalesChart.tsx     # Main chart component
+│   └── templates/        # Page layouts
+│       └── DashboardLayout.tsx # Dashboard page template
+├── hooks/                # Custom React hooks
+│   └── useSalesData.ts   # Data fetching and state management
+├── lib/                  # Utility functions
+│   └── mockData.ts       # Mock data generation
+└── types/                # TypeScript type definitions
+    └── index.ts          # Shared interfaces
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architectural Decisions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Atomic Design
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project follows Atomic Design principles, organizing components into hierarchical levels:
 
-## Learn More
+- **Atoms**: Basic, reusable UI elements (Button, Input, Label)
+- **Molecules**: Combinations of atoms (ChartToggle, ThresholdFilter)
+- **Organisms**: Complex components with business logic (SalesChart)
+- **Templates**: Page-level layouts (DashboardLayout)
 
-To learn more about Next.js, take a look at the following resources:
+### Data Management
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Custom hook `useSalesData` manages chart data and state
+- Mock data generation simulates real API responses
+- Structure prepared for future API integration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Chart Implementation
 
-## Deploy on Vercel
+- Uses Recharts for high-quality, responsive visualizations
+- Supports multiple chart types with shared data structure
+- Responsive containers ensure mobile compatibility
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Setup Instructions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd sales-dashboard
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser** and navigate to [http://localhost:3000/dashboard](http://localhost:3000/dashboard)
+
+## Component Breakdown
+
+### Atoms
+
+- **Button**: Styled button with primary/secondary variants
+- **Input**: Controlled input field with change handler
+- **Label**: Form label with consistent styling
+
+### Molecules
+
+- **ChartToggle**: Buttons to switch between chart types
+- **ThresholdFilter**: Input to set minimum sales threshold
+
+### Organisms
+
+- **SalesChart**: Main visualization component using Recharts
+  - Supports Bar, Line, and Area charts
+  - Filters data based on threshold
+  - Responsive design
+
+### Templates
+
+- **DashboardLayout**: Page wrapper with header and content area
+
+## Data Structure
+
+```typescript
+interface SalesRecord {
+  year: number;
+  month: string;
+  sales: number;
+}
+
+interface ChartData {
+  name: string;
+  value: number;
+  year?: number;
+}
+
+type ChartType = 'bar' | 'line' | 'area';
+```
+
+## Future Enhancements
+
+- Real API integration
+- Additional chart types
+- Data export functionality
+- User authentication
+- Advanced filtering options
+
+## Deployment
+
+The application can be deployed to Vercel, Netlify, or any platform supporting Next.js:
+
+```bash
+npm run build
+npm start
+```
+
+For Vercel deployment, connect your repository and deploy automatically.
